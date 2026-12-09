@@ -3,13 +3,13 @@ import ProjectsPage from "../../../components/ProjectsPage.astro";
 import { contentByLocale } from "../../../i18n/content";
 import BaseLayout from "../../../layouts/BaseLayout.astro";
 
-const content = contentByLocale["zh-TW"];
+const content = contentByLocale["en"];
 ---
 
 <BaseLayout
 	title={`${content.projectsPageTitle} — ${content.seoTitle}`}
 	description={content.projectsPageLead}
-	lang="zh-TW"
+	lang="en"
 >
-	<ProjectsPage locale="zh-TW" />
+	<ProjectsPage locale="en" />
 </BaseLayout>

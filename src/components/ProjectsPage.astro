@@ -12,7 +12,7 @@ type Props = {
 const { locale } = Astro.props;
 const content = contentByLocale[locale];
 const otherLocale: Locale = locale === "en" ? "zh-TW" : "en";
-const homeHref = locale === "en" ? "/" : "/zh-tw";
+const homeHref = locale === "en" ? "/en" : "/";
 
 // Pinned projects first, keeping the authored order within each group.
 const items = [
@@ -45,8 +45,14 @@ const items = [
 	title={content.projectsPageListTitle}
 	items={items}
 	closeLabel={content.projectsCloseLabel}
-	stackLabel={content.projectStackLabel}
+	overviewLabel={content.projectOverviewLabel}
+	contributionsLabel={content.projectContributionsLabel}
 	highlightsLabel={content.projectHighlightsLabel}
+	periodLabel={content.projectPeriodLabel}
+	roleLabel={content.projectRoleLabel}
+	stackLabel={content.projectStackLabel}
+	prevImageLabel={content.projectPrevImageLabel}
+	nextImageLabel={content.projectNextImageLabel}
 	linkFallbackLabel={content.projectLinkFallbackLabel}
 	githubButtonLabel={content.projectGithubButtonLabel}
 />

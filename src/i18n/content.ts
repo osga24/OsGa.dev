@@ -7,7 +7,7 @@ import { presentationsContent } from "./sections/presentations";
 import { projectsContent } from "./sections/projects";
 import { seoContent } from "./sections/seo";
 import { uiContent } from "./sections/ui";
-import type { Locale, SiteContent } from "./types";
+import type { Locale, QuickLink, SiteContent } from "./types";
 import { siteIdentityContent } from "./shared/site-identity";
 
 export type {
@@ -35,6 +35,12 @@ export type {
 	UiContent,
 } from "./types";
 
+// The projects page lives at a different path per locale, so its quick link is added here.
+const quickLinksFor = (locale: Locale): readonly QuickLink[] => [
+	...siteIdentityContent.quickLinks,
+	{ label: "Projects", href: projectsContent[locale].projectsPageHref },
+];
+
 export const contentByLocale: Record<Locale, SiteContent> = {
 	"zh-TW": {
 		...siteIdentityContent,
@@ -47,6 +53,7 @@ export const contentByLocale: Record<Locale, SiteContent> = {
 		...presentationsContent["zh-TW"],
 		...projectsContent["zh-TW"],
 		...uiContent["zh-TW"],
+		quickLinks: quickLinksFor("zh-TW"),
 	},
 	en: {
 		...siteIdentityContent,
@@ -59,6 +66,7 @@ export const contentByLocale: Record<Locale, SiteContent> = {
 		...presentationsContent.en,
 		...projectsContent.en,
 		...uiContent.en,
+		quickLinks: quickLinksFor("en"),
 	},
 };
 

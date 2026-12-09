@@ -111,12 +111,18 @@ export type CommunityConferenceContent = {
 };
 
 export type ProjectItem = {
+  /** Folder name under src/assets/projects/ that holds this project's images. */
+  slug: string;
   title: string;
   org?: string;
   summary: string;
   description: string;
-  imageSrc?: string;
+  period?: string;
+  role?: string;
+  contributions?: readonly string[];
   imageAlt?: string;
+  /** Captions keyed by image file name without extension, e.g. { "01-dashboard": "..." }. */
+  imageCaptions?: Readonly<Record<string, string>>;
   stack?: readonly string[];
   highlights?: readonly string[];
   href?: string;
@@ -147,8 +153,13 @@ export type UiContent = {
   projectStackLabel: string;
   projectHighlightsLabel: string;
   projectLinkFallbackLabel: string;
-  projectImagePlaceholderLabel: string;
   projectGithubButtonLabel: string;
+  projectOverviewLabel: string;
+  projectContributionsLabel: string;
+  projectPeriodLabel: string;
+  projectRoleLabel: string;
+  projectPrevImageLabel: string;
+  projectNextImageLabel: string;
 };
 
 export type SiteContent = SiteIdentityContent &

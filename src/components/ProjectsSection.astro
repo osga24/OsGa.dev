@@ -1,6 +1,8 @@
 ---
+import { Image } from "astro:assets";
 import { Icon } from "astro-icon/components";
 import type { ProjectItem } from "../i18n/content";
+import { getProjectImages } from "../utils/project-images";
 
 type Props = {
   title: string;
@@ -40,7 +42,10 @@ const {
   </div>
 
   <div class="projects-list divided-list">
-    {items.map((item) => (
+    {items.map((item) => {
+      const cover = getProjectImages(item.slug)[0];
+
+      return (
       <details class="project-card">
         <summary class="project-summary">
           <div class="project-heading">
@@ -57,13 +62,14 @@ const {
         </summary>
 
         <div class="project-details">
-          {item.imageSrc && (
+          {cover && (
             <div class="project-media">
-              <img
+              <Image
                 class="project-image"
-                src={item.imageSrc}
+                src={cover.src}
                 alt={item.imageAlt ?? `${item.title} preview`}
-                loading="lazy"
+                widths={[640, 1280]}
+                sizes="(max-width: 720px) 100vw, 40rem"
               />
             </div>
           )}
@@ -109,7 +115,8 @@ const {
           )}
         </div>
       </details>
-    ))}
+      );
+    })}
   </div>
 </section>
 
@@ -210,8 +217,9 @@ const {
     margin-bottom: 1rem;
   }
 
-  .project-image {
+  .project-media :global(.project-image) {
     width: 100%;
+    height: auto;
     aspect-ratio: 16 / 9;
     display: block;
     object-fit: cover;

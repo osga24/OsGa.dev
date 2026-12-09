@@ -5,5 +5,9 @@ import icon from 'astro-icon';
 // https://astro.build/config
 export default defineConfig({
 	site: 'https://osga.dev',
+	redirects: {
+		'/zh-tw': '/',
+		'/zh-tw/projects': '/projects',
+	},
 	integrations: [icon()],
 });

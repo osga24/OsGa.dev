@@ -60,7 +60,7 @@ export type CvContent = {
 };
 
 const contacts: readonly CvLink[] = [
-  { label: "hi@osga.dev", href: "mailto:hi@osga.dev", icon: "lucide:mail" },
+  { label: "work@osga.dev", href: "mailto:work@osga.dev", icon: "lucide:mail" },
   { label: "osga.dev", href: "https://osga.dev", icon: "lucide:globe" },
   {
     label: "github.com/osga24",

@@ -3,7 +3,7 @@ import type { Localized, ProjectsContent } from "../types";
 export const projectsContent = {
   "zh-TW": {
     projectsTitle: "Projects",
-    projectsPageHref: "/zh-tw/projects",
+    projectsPageHref: "/projects",
     projectsPageTitle: "Projects",
     projectsPageLead: "OsGa 的所有專案。",
     projectsViewAllLabel: "查看全部專案",
@@ -12,13 +12,21 @@ export const projectsContent = {
     projectsBackLabel: "← 返回首頁",
     projectItems: [
       {
+        slug: "selftmp",
         title: "selfTMP",
         pinned: true,
         summary: "可自行部署的臨時分享服務，整合文字暫存、檔案暫存與短連結。",
         description:
           "以 Go 建置的輕量自架暫存分享工具，將 Pastebin、檔案暫存與短網址整合在同一個服務中。支援自訂短連結 ID、到期時間、一次性連結、密碼保護與管理後台，適合放在反向代理後方作為個人或小團隊的私有分享入口。",
-        imageSrc: "/project/project-selfTMP.webp",
         imageAlt: "selfTMP 專案封面",
+        period: "2026.07",
+        role: "個人專案",
+        contributions: [
+          "從零設計並實作整個服務：Go 單一執行檔、SQLite（純 Go driver，免 CGO），模板與靜態資源以 go:embed 內嵌",
+          "實作密碼保護（bcrypt + HMAC 簽章 cookie）、閱後即焚、TTL 到期清理排程與自訂 slug",
+          "以 admin token 保護上傳與 /admin 管理後台，並支援反向代理的 X-Forwarded-* 標頭",
+          "提供 Docker Compose 部署，介面跟隨系統淺色 / 深色主題",
+        ],
         stack: ["Go", "SQLite", "Docker"],
         highlights: [
           "整合文字、檔案與短連結分享",
@@ -28,13 +36,21 @@ export const projectsContent = {
         githubHref: "https://github.com/osga24/selfTMP",
       },
       {
+        slug: "osga-dev",
         title: "osga.dev",
         pinned: true,
         summary: "個人網站，整理競賽、分享專案等經歷。",
         description:
           "以 Astro 建置的個人網站，聚焦快速載入、雙語內容管理與可維護的 section-based 結構，作為個人品牌與技術成果的主要入口。",
-        imageSrc: "/project/project-osga-dev.webp",
         imageAlt: "osga.dev 專案封面",
+        period: "2026.05 – 至今",
+        role: "個人專案",
+        contributions: [
+          "2026 年 5 月以 Astro 全面重寫，加入淺色 / 深色主題切換動畫、字元亂碼標題動畫與 RWD",
+          "以中英雙語 i18n 資料檔集中管理經歷、競賽、演講與專案內容",
+          "建立可直接下載 PDF 的線上履歷頁，以及含詳細介紹與圖片輪播的專案頁",
+          "設定 SEO 與 OG 圖片，部署於 Cloudflare",
+        ],
         stack: ["Astro", "TypeScript", "CSS"],
         highlights: ["支援中英文切換", "以元件化 section 提高維護性"],
         href: "https://osga.dev",
@@ -42,14 +58,23 @@ export const projectsContent = {
         githubHref: "https://github.com/osga24/OsGa.dev",
       },
       {
+        slug: "sitcon-2026",
         title: "SITCON 2026",
         org: "SITCON",
         pinned: true,
         summary: "SITCON 2026 的官方網站、大地遊戲及 CFP、CFS。",
         description:
           "參與 SITCON 2026 相關網站與活動系統開發，包含官方網站、大地遊戲、徵稿頁面與贊助徵求書。專案採用多 repo 維護不同子站與功能，支援活動資訊呈現、徵稿流程、贊助資訊公開與現場互動體驗。",
-        imageSrc: "/project/project-sitcon-2026.webp",
         imageAlt: "SITCON 2026 專案封面",
+        period: "2025.09 – 2026.03",
+        role: "開發組副組長",
+        contributions: [
+          "官網：首頁講者、Demo 展、參與討論、CoC 與加入我們等區塊及 RWD，並負責票種與索票方式、跑馬燈彈幕與贊助商 popup",
+          "贊助徵求書：Cycle 時間軸元件與 i18n、FAQ 與文案更新、SDGs 圖示互動",
+          "徵稿頁：導覽列與手機版選單動畫、Footer 社群連結整理",
+          "大地遊戲前端：折價券 QR Code、工作人員掃描、登入、好友與打卡紀錄頁面，並撰寫會眾使用文件",
+          "四個 repo 共 115 個 commit、33 個合併的 PR",
+        ],
         stack: ["Astro", "Next.js", "Go", "Three.js"],
         highlights: [
           "以互動式設計提升瀏覽體驗與活動參與感",
@@ -61,13 +86,21 @@ export const projectsContent = {
         githubHref: "https://github.com/sitcon-tw/2026",
       },
       {
+        slug: "nyust-ics",
         title: "NYUST ICS",
         pinned: true,
         summary: "雲科大課表轉換工具，將課表文件轉換為 ICS 行事曆檔案。",
         description:
           "為雲林科技大學學生設計的課表轉換工具，可將 DOCX 課表文件解析並轉換為 ICS 格式，方便匯入行事曆應用。支援課程資訊解析、連續課程合併、課表預覽與瀏覽器端處理，降低學生手動建立行事曆的成本。",
-        imageSrc: "/project/project-nyust-ics.webp",
         imageAlt: "NYUST ICS 專案封面",
+        period: "2025.03 – 2026.09",
+        role: "發起人、主要開發者",
+        contributions: [
+          "以 Next.js、Mammoth.js 與 SheetJS 在瀏覽器端解析課表並輸出 ICS，不需上傳檔案或註冊",
+          "2026 年 8 月改寫解析器：支援課程代碼格式，並以教室對照表把完整地址寫入行事曆地點",
+          "撰寫抓取學校假日的腳本，新增排除假日、自訂行程與匯出設定",
+          "每學期更新學期設定，並維護使用指南（如 iPhone 無法開啟的處理方式）",
+        ],
         stack: ["Next.js", "React", "TypeScript", "Tailwind CSS"],
         highlights: [
           "將 DOCX 課表轉換為 ICS 行事曆檔案",
@@ -79,13 +112,23 @@ export const projectsContent = {
         githubHref: "https://github.com/osga24/NYUST-ICS",
       },
       {
+        slug: "aetherclub",
         title: "AetherClub Panel",
         org: "2o4 Studio",
         summary: "Discord 社群服務平台的營運後台與 Discord Bot。",
         description:
           "為 AetherClub 從舊系統遷移而重新打造的營運面板，以 Discord OAuth2 登入並驗證伺服器成員身分，依老闆、陪玩、客服與管理員角色提供不同工作區，管理訂單、優惠券、餘額、收入、帳本與排行榜。另外開發搭配的 Discord Bot，處理新成員歡迎訊息、自動語音房與身份組提及私訊。",
-        imageSrc: "/project/project-aetherclub.webp",
         imageAlt: "AetherClub 專案封面",
+        period: "2026.08 – 至今",
+        role: "唯一開發者",
+        contributions: [
+          "獨立開發後台與 Discord Bot，後台共 226 個 commit、52 個合併的 PR",
+          "v2 分層重寫：Go 1.25 + PostgreSQL 18，金額以 decimal 計算，所有餘額異動只經過單一錢包模組並寫入帳本",
+          "可插拔的活動引擎，支援兌換碼、消費門檻、儲值回饋與轉盤抽獎（如中秋活動）",
+          "從舊版 Supabase 一次性匯入資料，並提供月報表與含截圖的資料匯出",
+          "以 GitHub Actions 建置映像，透過 Komodo 部署至 VPS（Docker Compose、Caddy、自動備份）",
+          "Bot：歡迎訊息、自動語音房（重啟後可還原）、身份組提及私訊與後台私訊任務推播",
+        ],
         stack: ["Go", "React", "TypeScript", "PostgreSQL", "Discord.js"],
         highlights: [
           "Discord OAuth2 登入、伺服器成員驗證與伺服器端 session",
@@ -95,13 +138,22 @@ export const projectsContent = {
         ],
       },
       {
+        slug: "yuntech-counseling",
         title: "雲科諮商輔導中心網站",
         org: "YunTech Counseling Center",
         summary: "國立雲林科技大學諮商輔導中心的新版官方網站與內容管理後台。",
         description:
           "以 Next.js 16 與 Payload CMS 3 建置的全端網站，前台、後台與 API 整合在同一個程式中。依中心官方網站架構與品牌重新設計，匯入舊站真實內容完成正式遷移，並以 Docker、Caddy 與自架 runner 建立 CI/CD 部署流程。",
-        imageSrc: "/project/project-yuntech-counseling.webp",
         imageAlt: "雲科諮商輔導中心網站專案封面",
+        period: "2026.10 – 至今",
+        role: "唯一開發者",
+        contributions: [
+          "以 Next.js 16 + Payload CMS 3 建置前台、/admin 後台與 API，並依網站頁面重新組織後台",
+          "依中心官方網站地圖與品牌重新設計資訊架構、導覽 mega menu 與人員介紹頁",
+          "設計帳號層級編輯權限、新聞自動下架與年度設定等編輯流程",
+          "依中心多輪回饋調整內容與手機版版面",
+          "建立 CI/CD：main 自動部署到測試站，版本 tag 經審核後上正式站；並以 Astro Starlight 撰寫維運手冊",
+        ],
         stack: ["Next.js", "Payload CMS", "PostgreSQL", "Docker", "Caddy"],
         highlights: [
           "依官方網站地圖與品牌規範重新設計前台與導覽 mega menu",
@@ -110,11 +162,19 @@ export const projectsContent = {
         ],
       },
       {
+        slug: "yunnet-support-bot",
         title: "YunNET Support Discord Bot",
         org: "YunNET",
         summary: "雲科宿網網管小組的 Discord 線上協助 Ticket 系統。",
         description:
           "雲科網管小組使用的 Discord Bot，住宿生透過按鈕與表單填寫學號、床位與問題後，自動建立私人報修頻道並拉入網管成員。支援關閉、重開、刪除 Ticket 與訊息編輯刪除紀錄，並負責對話紀錄匯出與部署流程。",
+        period: "2026.09 – 2026.10",
+        role: "需求規劃、功能開發與部署",
+        contributions: [
+          "撰寫 Bot 的需求規格，定義開單流程、Ticket 管理與管理指令",
+          "開發含訊息編輯與刪除歷史的 HTML / PDF 對話紀錄匯出",
+          "以 Docker Compose 與自架 runner 建立自動部署流程",
+        ],
         stack: ["TypeScript", "Discord.js", "MongoDB", "Docker"],
         highlights: [
           "Modal 表單開單並自動建立私人報修頻道",
@@ -123,13 +183,20 @@ export const projectsContent = {
         ],
       },
       {
+        slug: "sitcon-podcast",
         title: "SITCON Podcast",
         org: "SITCON",
         summary: "SITCON Podcast「學生戰鬥機」的集數連結頁面。",
         description:
           "為 SITCON Podcast「學生戰鬥機」開發的靜態集數頁面，讀取 RSS 列出各集內容，並將每一集導向 Spotify、YouTube 與 Apple Podcasts 等平台，讓聽眾能快速找到想聽的集數。",
-        imageSrc: "/project/project-sitcon-podcast.webp",
         imageAlt: "SITCON Podcast 專案封面",
+        period: "2025.11",
+        role: "前端開發",
+        contributions: [
+          "完成 Hero 與節目列表版面",
+          "解析 RSS 產生集數列表，並為每集導向 Spotify、YouTube 與 Apple Podcasts",
+          "加入彩虹動畫等視覺細節",
+        ],
         stack: ["HTML", "CSS", "JavaScript", "RSS"],
         highlights: [
           "解析 RSS 自動產生集數列表",
@@ -140,10 +207,19 @@ export const projectsContent = {
         githubHref: "https://github.com/sitcon-tw/podcast",
       },
       {
+        slug: "quickjump",
         title: "QuickJump",
         summary: "命令列資料夾快速跳轉工具，透過 hotkey 提升終端機操作效率。",
         description:
           "QuickJump 是一個 Bash / Zsh 命令列工具，可為常用資料夾建立自訂 hotkey，快速切換目錄並減少重複輸入 cd 指令的成本。支援自動補全、JSON 設定檔與安裝腳本，適合優化日常開發工作流。",
+        period: "2025.03 – 2025.06",
+        role: "個人專案",
+        contributions: [
+          "以 Shell 實作 hotkey 新增、跳轉與列表，並支援指令與 hotkey 自動補全",
+          "以 jq 管理 ~/.config/quickjump 下的 JSON 設定，方便備份",
+          "撰寫安裝腳本，自動檢查相依套件並設定 shell 整合",
+          "將主程式與函式拆成獨立模組，並提供中英文 README",
+        ],
         stack: ["Shell", "Bash", "Zsh", "jq"],
         highlights: [
           "以自訂 hotkey 快速跳轉常用資料夾",
@@ -153,11 +229,21 @@ export const projectsContent = {
         githubHref: "https://github.com/osga24/Quick-Jump",
       },
       {
+        slug: "yuntech-mis",
         title: "YunTech MIS Website Infra",
         org: "YunTech MIS",
         summary: "雲科資管系網站前端的容器化部署。",
         description:
           "雲科資管系以 Next.js 開發的新網站前端，負責加入 Docker Compose 設定，讓專案能以容器方式一致地建置與部署。",
+        period: "2026.07 – 2026.11",
+        role: "基礎設施",
+        contributions: [
+          "加入 Docker Compose 設定，讓前端能以容器一致地建置與部署",
+          "2026 年 11 月憑證過期事件後，將 nginx + 手動 certbot 換成 Caddy 自動簽發與續期 TLS，當天恢復服務",
+          "撰寫主機配置、Caddy TLS 設定與事件經過的維運文件",
+        ],
+        href: "https://www.mis.yuntech.edu.tw",
+        hrefLabel: "View site",
         stack: ["Next.js", "Docker"],
         highlights: ["以 Docker Compose 容器化前端部署"],
       },
@@ -165,7 +251,7 @@ export const projectsContent = {
   },
   en: {
     projectsTitle: "Projects",
-    projectsPageHref: "/projects",
+    projectsPageHref: "/en/projects",
     projectsPageTitle: "Projects",
     projectsPageLead: "Everything OsGa has built so far.",
     projectsViewAllLabel: "View all projects",
@@ -174,14 +260,22 @@ export const projectsContent = {
     projectsBackLabel: "← Back home",
     projectItems: [
       {
+        slug: "selftmp",
         title: "selfTMP",
         pinned: true,
         summary:
           "A self-hostable temporary sharing service that combines text snippets, file sharing, and short links.",
         description:
           "A lightweight self-hosted temporary sharing tool built with Go, combining Pastebin-style text snippets, temporary file sharing, and short URLs in one service. It supports custom short link IDs, expiration times, one-time links, password protection, and an admin dashboard, making it suitable as a private sharing portal for individuals or small teams behind a reverse proxy.",
-        imageSrc: "/project/project-selfTMP.webp",
         imageAlt: "selfTMP project cover",
+        period: "2026.07",
+        role: "Personal project",
+        contributions: [
+          "Designed and built the whole service: a single Go binary on SQLite (pure-Go driver, no CGO), with templates and assets embedded via go:embed",
+          "Implemented password protection (bcrypt + HMAC-signed cookie), one-time links, a TTL cleanup job, and custom slugs",
+          "Gated uploads and the /admin dashboard behind an admin token, with X-Forwarded-* support for reverse proxies",
+          "Ships with Docker Compose, and the UI follows the system light / dark theme",
+        ],
         stack: ["Go", "SQLite", "Docker"],
         highlights: [
           "Combines text, file, and short link sharing",
@@ -191,14 +285,22 @@ export const projectsContent = {
         githubHref: "https://github.com/osga24/selfTMP",
       },
       {
+        slug: "osga-dev",
         title: "osga.dev",
         pinned: true,
         summary:
           "Personal website showcasing competition achievements and sharing project experiences.",
         description:
           "A personal site built with Astro, focused on fast loading, bilingual content management, and a maintainable section-based structure for presenting work and identity.",
-        imageSrc: "/project/project-osga-dev.webp",
         imageAlt: "Cover image for the osga.dev project",
+        period: "2026.05 – present",
+        role: "Personal project",
+        contributions: [
+          "Rebuilt the site from scratch in Astro in May 2026, with an animated light / dark theme switch, a scrambled-text title, and responsive layouts",
+          "Keeps experience, competitions, talks, and projects in bilingual i18n data files",
+          "Added an online resume with a downloadable PDF, and a projects page with detailed write-ups and image carousels",
+          "Set up SEO and OG images, deployed on Cloudflare",
+        ],
         stack: ["Astro", "TypeScript", "CSS"],
         highlights: [
           "Bilingual content support",
@@ -210,14 +312,23 @@ export const projectsContent = {
         githubHref: "https://github.com/osga24/OsGa.dev",
       },
       {
+        slug: "sitcon-2026",
         title: "SITCON 2026",
         org: "SITCON",
         pinned: true,
         summary: "Official website, venue game, CFP, and CFS for SITCON 2026.",
         description:
           "Contributed to the development of SITCON 2026’s websites and event systems, including the official website, venue game, call for proposals, and call for sponsorship. The project uses multiple repositories to maintain separate sub-sites and features, supporting event information, proposal submission, sponsorship information, and on-site interactive experiences.",
-        imageSrc: "/project/project-sitcon-2026.webp",
         imageAlt: "SITCON 2026 project cover",
+        period: "2025.09 – 2026.03",
+        role: "Deputy Lead, Development Team",
+        contributions: [
+          "Main site: homepage sections for speakers, the demo showcase, discussions, the CoC, and Join Us, all responsive, plus ticket types, the danmaku marquee, and sponsor popups",
+          "Sponsorship prospectus: the Cycle timeline component and its i18n, FAQ and copy updates, and the SDGs icon interactions",
+          "Call for papers: the navbar and mobile menu animation, and the footer social links",
+          "On-site game frontend: coupon QR codes, staff scanning, login, friends, and check-in pages, plus the attendee guide",
+          "115 commits and 33 merged PRs across four repositories",
+        ],
         stack: ["Astro", "Next.js", "Go", "Three.js"],
         highlights: [
           "Enhanced browsing experience and event engagement through interactive design",
@@ -229,14 +340,22 @@ export const projectsContent = {
         githubHref: "https://github.com/sitcon-tw/2026",
       },
       {
+        slug: "nyust-ics",
         title: "NYUST ICS",
         pinned: true,
         summary:
           "A timetable conversion tool for NYUST students that converts course schedule files into ICS calendar files.",
         description:
           "A timetable conversion tool designed for National Yunlin University of Science and Technology students. It parses DOCX course schedule files and converts them into ICS format, making it easy to import schedules into calendar apps. It supports course information parsing, consecutive class merging, timetable preview, and browser-side processing, reducing the effort required to manually create calendar events.",
-        imageSrc: "/project/project-nyust-ics.webp",
         imageAlt: "NYUST ICS project cover",
+        period: "2025.03 – 2026.09",
+        role: "Creator & main developer",
+        contributions: [
+          "Parses the timetable and exports ICS entirely in the browser with Next.js, Mammoth.js, and SheetJS, with no upload or sign-up",
+          "Rewrote the parser in August 2026 to handle course codes and fill the calendar location with full classroom addresses",
+          "Wrote a script that fetches school holidays, and added holiday exclusion, custom events, and export settings",
+          "Updates the semester settings each term and maintains the usage guide, such as the iPhone workaround",
+        ],
         stack: ["Next.js", "React", "TypeScript", "Tailwind CSS"],
         highlights: [
           "Converts DOCX course schedules into ICS calendar files",
@@ -248,14 +367,24 @@ export const projectsContent = {
         githubHref: "https://github.com/osga24/NYUST-ICS",
       },
       {
+        slug: "aetherclub",
         title: "AetherClub Panel",
         org: "2o4 Studio",
         summary:
           "Operations panel and Discord bot for a Discord-based community service.",
         description:
           "A rebuilt operations panel for AetherClub, replacing its previous system. Users sign in with Discord OAuth2 and are verified as server members, then land in role-specific workspaces for bosses, companions, support, and admins to manage orders, coupons, balances, income, ledgers, and rankings. A companion Discord bot handles welcome messages, auto-created voice rooms, and role-mention DMs.",
-        imageSrc: "/project/project-aetherclub.webp",
         imageAlt: "AetherClub project cover",
+        period: "2026.08 – present",
+        role: "Sole developer",
+        contributions: [
+          "Built the panel and the Discord bot alone: 226 commits and 52 merged PRs on the panel",
+          "v2 layered rewrite on Go 1.25 + PostgreSQL 18, with decimal money math and every balance change going through one wallet module into a ledger",
+          "A pluggable promotions engine for redeem codes, spend thresholds, top-up bonuses, and prize wheels (e.g. the Mid-Autumn event)",
+          "One-shot import from the legacy Supabase data, plus monthly reports and data exports with screenshots",
+          "Images built with GitHub Actions and deployed to a VPS through Komodo (Docker Compose, Caddy, automatic backups)",
+          "Bot: welcome messages, auto-created voice rooms that survive restarts, role-mention DMs, and DM broadcasts queued from the panel",
+        ],
         stack: ["Go", "React", "TypeScript", "PostgreSQL", "Discord.js"],
         highlights: [
           "Discord OAuth2 sign-in, server membership checks, and server-side sessions",
@@ -265,14 +394,23 @@ export const projectsContent = {
         ],
       },
       {
+        slug: "yuntech-counseling",
         title: "YunTech Counseling Center Website",
         org: "YunTech Counseling Center",
         summary:
           "The new official website and CMS for the YunTech Counseling Center.",
         description:
           "A full-stack site built with Next.js 16 and Payload CMS 3, with the public site, admin panel, and API in one app. It was redesigned around the center's official site map and brand, migrated real content from the legacy site, and ships through a CI/CD pipeline using Docker, Caddy, and a self-hosted runner.",
-        imageSrc: "/project/project-yuntech-counseling.webp",
         imageAlt: "YunTech Counseling Center website project cover",
+        period: "2026.10 – present",
+        role: "Sole developer",
+        contributions: [
+          "Built the public site, /admin back office, and API with Next.js 16 + Payload CMS 3, and organized the admin by the pages of the site",
+          "Redesigned the information architecture, mega-menu navigation, and staff directory around the center's official site map and brand",
+          "Designed editor workflows: per-account edit permissions, automatic news expiry, and yearly display settings",
+          "Worked through several rounds of feedback from the center on content and the mobile layout",
+          "Set up CI/CD where main deploys to staging and version tags go to production after review, and wrote the maintenance handbook in Astro Starlight",
+        ],
         stack: ["Next.js", "Payload CMS", "PostgreSQL", "Docker", "Caddy"],
         highlights: [
           "Redesigned frontend and mega-menu navigation following the official site map and brand",
@@ -281,12 +419,20 @@ export const projectsContent = {
         ],
       },
       {
+        slug: "yunnet-support-bot",
         title: "YunNET Support Discord Bot",
         org: "YunNET",
         summary:
           "A Discord support ticket system for YunTech's dorm network team.",
         description:
           "A Discord bot used by YunTech's dorm network team. Residents fill in their student ID, bed, and issue through a button and form, and the bot opens a private repair channel with the network staff. It supports closing, reopening, and deleting tickets plus message edit and delete logs; my work covered transcript export and the deployment pipeline.",
+        period: "2026.09 – 2026.10",
+        role: "Requirements, features & deployment",
+        contributions: [
+          "Wrote the bot's requirements spec: the ticket flow, ticket management, and admin commands",
+          "Built HTML / PDF transcript export including message edit and deletion history",
+          "Set up automatic deployment with Docker Compose and a self-hosted runner",
+        ],
         stack: ["TypeScript", "Discord.js", "MongoDB", "Docker"],
         highlights: [
           "Modal-based ticket creation with private repair channels",
@@ -295,13 +441,20 @@ export const projectsContent = {
         ],
       },
       {
+        slug: "sitcon-podcast",
         title: "SITCON Podcast",
         org: "SITCON",
         summary: "Episode link page for SITCON's podcast, 學生戰鬥機.",
         description:
           "A static episode page for SITCON's podcast 學生戰鬥機. It reads the RSS feed to list every episode and links each one to Spotify, YouTube, and Apple Podcasts so listeners can jump straight to it.",
-        imageSrc: "/project/project-sitcon-podcast.webp",
         imageAlt: "SITCON Podcast project cover",
+        period: "2025.11",
+        role: "Front-end developer",
+        contributions: [
+          "Built the hero and episode list layout",
+          "Generates the episode list from the RSS feed and links each episode to Spotify, YouTube, and Apple Podcasts",
+          "Added visual touches such as the rainbow animation",
+        ],
         stack: ["HTML", "CSS", "JavaScript", "RSS"],
         highlights: [
           "Generates the episode list from the RSS feed",
@@ -312,11 +465,20 @@ export const projectsContent = {
         githubHref: "https://github.com/sitcon-tw/podcast",
       },
       {
+        slug: "quickjump",
         title: "QuickJump",
         summary:
           "A command-line folder jumping tool that improves terminal workflow efficiency with custom hotkeys.",
         description:
           "QuickJump is a Bash / Zsh command-line tool that lets users create custom hotkeys for frequently used folders, making it faster to switch directories and reducing repetitive cd commands. It supports autocompletion, JSON-based configuration, and installation scripts for a smoother development workflow.",
+        period: "2025.03 – 2025.06",
+        role: "Personal project",
+        contributions: [
+          "Implemented adding, jumping to, and listing hotkeys in shell, with completion for commands and hotkeys",
+          "Stores settings as JSON under ~/.config/quickjump, managed with jq and easy to back up",
+          "Wrote an install script that checks dependencies and sets up shell integration",
+          "Split the main script and functions into modules, with READMEs in English and Chinese",
+        ],
         stack: ["Shell", "Bash", "Zsh", "jq"],
         highlights: [
           "Quickly jump to frequently used folders with custom hotkeys",
@@ -326,11 +488,21 @@ export const projectsContent = {
         githubHref: "https://github.com/osga24/Quick-Jump",
       },
       {
+        slug: "yuntech-mis",
         title: "YunTech MIS Website Infra",
         org: "YunTech MIS",
         summary: "Containerized deployment for the YunTech MIS department site.",
         description:
           "The YunTech MIS department's new website frontend, built with Next.js. I added the Docker Compose setup so the project builds and deploys consistently in containers.",
+        period: "2026.07 – 2026.11",
+        role: "Infrastructure",
+        contributions: [
+          "Added the Docker Compose setup so the frontend builds and deploys consistently in containers",
+          "After the November 2026 certificate expiry, replaced nginx + manual certbot with Caddy's automatic TLS issuance and renewal, restoring service the same day",
+          "Documented the host layout, Caddy TLS setup, and the incident in the ops docs",
+        ],
+        href: "https://www.mis.yuntech.edu.tw",
+        hrefLabel: "View site",
         stack: ["Next.js", "Docker"],
         highlights: ["Containerized frontend deployment with Docker Compose"],
       },
