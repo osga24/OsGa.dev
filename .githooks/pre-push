@@ -1,0 +1,11 @@
+#!/bin/sh
+# Keep public/cv.pdf in step with the /resume page. If the page changed since the PDF
+# was last printed, commit the new PDF and stop this push; push again to send it too.
+
+pnpm -s resume:pdf || exit 1
+
+if ! git diff --quiet -- public/cv.pdf; then
+	git commit -q -m "chore: update cv.pdf" -- public/cv.pdf
+	echo "public/cv.pdf was out of date and is now committed. Run git push again."
+	exit 1
+fi
