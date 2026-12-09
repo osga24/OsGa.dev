@@ -10,7 +10,7 @@ export const communityConferenceContent = {
     communityConferenceItems: [
       {
         year: "2026 - 至今",
-        content: "台灣網路維運論壇 TWNOG 7",
+        content: "台灣網路維運論壇 TWNOG 7.0",
         role: "Infra 組",
       },
       {
@@ -80,7 +80,7 @@ export const communityConferenceContent = {
     communityConferenceItems: [
       {
         year: "2026 - Present",
-        content: "TWNOG 7",
+        content: "TWNOG 7.0",
         role: "Infra Team",
       },
       {

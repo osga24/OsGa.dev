@@ -19,6 +19,10 @@ const competitionItemsByCategory: Record<
   ctf: [
     {
       year: "2026",
+      content: "115年度 第21屆 資安技能金盾獎 / 決賽入圍",
+    },
+    {
+      year: "2026",
       content: "56屆 全國技能競賽 網路安全分區賽 / 中區佳作",
     },
     {
@@ -64,6 +68,11 @@ const competitionItemsByCategory: Record<
     },
   ],
   other: [
+    {
+      year: "2026",
+      content:
+        "2026 大專校院資訊應用服務創新競賽 [資料隱私保護－創新應用組] / 決賽入圍",
+    },
     {
       year: "2025",
       content: "AIS3 HACKATHON 銅質獎",

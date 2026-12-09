@@ -163,6 +163,8 @@ export const cvContent: Record<"zh-TW", CvContent> = {
       {
         year: "2026",
         items: [
+          "115年度第21屆資安技能金盾獎競賽 決賽入圍",
+          "大專校院資訊應用服務創新競賽 資料隱私保護－創新應用組 決賽入圍",
           "第 56 屆全國技能競賽 網路安全分區賽 中區佳作",
           "ITSA 生成式 AI 應用網頁設計競賽 第三名",
         ],
@@ -193,8 +195,8 @@ export const cvContent: Record<"zh-TW", CvContent> = {
     ],
     community: [
       "創辦並擔任雲科大資訊安全研究社（YunHack）首屆社長；擔任網路管理小組（YunNET）第 27 屆系統組組長、第 28 屆副組長。",
-      "累積 30+ 場技術演講與工作坊，主題涵蓋 CTF、Linux、Web 安全、Discord Bot 開發與開發工作流，曾在 SITCON 2025 / 2026、MOPCON 2025、HITCON CTF、資安署等場合分享。",
-      "擔任 SITCON 2026 開發組副組長、TWNOG 7 Infra 組、MOPCON 2025 開發組、HITCON 活動組、SITCON Camp 2025 隊輔組組長。",
+      "曾受 HITCON、數位發展部資安署、國家資通安全研究院、宜蘭大學等單位邀請演講，累積 30+ 場技術演講與工作坊；亦於 SITCON 2025 / 2026、MOPCON 2025 發表，主題涵蓋 CTF、Linux、Web 安全、Discord Bot 開發與開發工作流。",
+      "擔任 SITCON 2026 開發組副組長、TWNOG 7.0 Infra 組、MOPCON 2025 開發組、HITCON 活動組、SITCON Camp 2025 隊輔組組長。",
       "擔任 AIS3 2026 跨域資訊安全助教、AIS3 Junior 2024 - 2026 助教、雲科大 114 程式設計概念與方法助教，以及 SCIST 資安助教 / 出題者、THJCC 創辦人 / 出題者。",
     ],
     certifications:
@@ -218,7 +220,7 @@ export const cvContent: Record<"zh-TW", CvContent> = {
       {
         label: "DevOps / 開發流程自動化",
         value:
-          "Git / GitHub、CI/CD、自架 runner、GHCR、Docker Compose、Caddy、自動化腳本、資料遷移、備份與部署流程設計",
+          "Git / GitHub、CI/CD、自架 runner、GHCR、Docker Compose、Caddy、Komodo、Coolify、自動化腳本、資料遷移、備份與部署流程設計",
       },
     ],
   },
