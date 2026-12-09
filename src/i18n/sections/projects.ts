@@ -165,9 +165,9 @@ export const projectsContent = {
         slug: "yunnet-support-bot",
         title: "YunNET Support Discord Bot",
         org: "YunNET",
-        summary: "雲科宿網網管小組的 Discord 線上協助 Ticket 系統。",
+        summary: "具客製化權限的 Discord Ticket 機器人，支援宿網線上報修與完整對話紀錄備份。",
         description:
-          "雲科網管小組使用的 Discord Bot，住宿生透過按鈕與表單填寫學號、床位與問題後，自動建立私人報修頻道並拉入網管成員。支援關閉、重開、刪除 Ticket 與訊息編輯刪除紀錄，並負責對話紀錄匯出與部署流程。",
+          "雲科網管小組使用的 Discord Ticket 機器人。住宿生透過按鈕與表單填寫學號、床位與問題後，自動建立私人報修頻道並拉入網管成員。權限與開單預設問題皆可依需求客製化；Ticket 關閉或刪除後仍會自動備份，保留完整的訊息編輯與刪除紀錄，並可匯出成 PDF、HTML 與 TXT。",
         period: "2026.09 – 2026.10",
         role: "需求規劃、功能開發與部署",
         contributions: [
@@ -175,11 +175,15 @@ export const projectsContent = {
           "開發含訊息編輯與刪除歷史的 HTML / PDF 對話紀錄匯出",
           "以 Docker Compose 與自架 runner 建立自動部署流程",
         ],
+        imageCaptions: {
+          "01-ticket-channel": "開單後自動建立的私人報修頻道",
+          "02-transcript": "Ticket 關閉後匯出的對話紀錄",
+        },
         stack: ["TypeScript", "Discord.js", "MongoDB", "Docker"],
         highlights: [
-          "Modal 表單開單並自動建立私人報修頻道",
-          "匯出含編輯與刪除歷史的 HTML / PDF 對話紀錄",
-          "以自架 runner 自動部署到伺服器",
+          "可客製化的權限設定與開單預設問題",
+          "Ticket 關閉或刪除後自動備份，保留完整編輯與刪除紀錄",
+          "對話紀錄可匯出為 PDF、HTML 與 TXT",
         ],
       },
       {
@@ -423,9 +427,9 @@ export const projectsContent = {
         title: "YunNET Support Discord Bot",
         org: "YunNET",
         summary:
-          "A Discord support ticket system for YunTech's dorm network team.",
+          "A Discord ticket bot with customizable permissions, built for dorm network support with full transcript backups.",
         description:
-          "A Discord bot used by YunTech's dorm network team. Residents fill in their student ID, bed, and issue through a button and form, and the bot opens a private repair channel with the network staff. It supports closing, reopening, and deleting tickets plus message edit and delete logs; my work covered transcript export and the deployment pipeline.",
+          "The Discord ticket bot used by YunTech's network team. Residents fill in their student ID, bed, and issue through a button and form, and the bot opens a private support channel with the network staff. Permissions and intake questions are customizable, closed or deleted tickets are backed up automatically with their full edit and deletion history, and transcripts export to PDF, HTML, or TXT.",
         period: "2026.09 – 2026.10",
         role: "Requirements, features & deployment",
         contributions: [
@@ -433,11 +437,15 @@ export const projectsContent = {
           "Built HTML / PDF transcript export including message edit and deletion history",
           "Set up automatic deployment with Docker Compose and a self-hosted runner",
         ],
+        imageCaptions: {
+          "01-ticket-channel": "The private support channel created for a new ticket",
+          "02-transcript": "A transcript exported after the ticket was closed",
+        },
         stack: ["TypeScript", "Discord.js", "MongoDB", "Docker"],
         highlights: [
-          "Modal-based ticket creation with private repair channels",
-          "HTML / PDF transcripts including edit and deletion history",
-          "Automatic deploys to the server via a self-hosted runner",
+          "Customizable permissions and intake questions",
+          "Closed or deleted tickets are backed up with their full edit and deletion history",
+          "Transcripts export to PDF, HTML, or TXT",
         ],
       },
       {

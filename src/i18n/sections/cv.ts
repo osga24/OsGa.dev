@@ -156,7 +156,7 @@ export const cvContent: Record<"zh-TW", CvContent> = {
       },
       {
         name: "YunNET Support Discord Bot",
-        desc: "參與宿網 Discord 報修系統開發，負責含訊息編輯 / 刪除歷史的 HTML / PDF 對話紀錄匯出，並以 Docker 與自架 runner 建立自動部署流程。",
+        desc: "具客製化權限的宿網 Discord Ticket 機器人，可自訂開單預設問題；Ticket 關閉或刪除後自動備份並保留完整編輯紀錄，對話紀錄可匯出 PDF / HTML / TXT。負責需求規劃、對話紀錄匯出功能，並以 Docker 與自架 runner 建立自動部署流程。",
       },
     ],
     achievements: [
