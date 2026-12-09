@@ -1,0 +1,147 @@
+---
+import type { CvTimelineItem } from "./content";
+
+type Props = {
+	items: readonly CvTimelineItem[];
+	/** "table": period, title and detail on one row. "entry": title with detail and bullets. */
+	variant?: "table" | "entry";
+	/** Table only: give the detail column the remaining width, for long text such as talk topics. */
+	wideDetail?: boolean;
+};
+
+const { items, variant = "table", wideDetail = false } = Astro.props;
+---
+
+<ol class:list={["timeline", variant, { "wide-detail": wideDetail }]}>
+	{items.map((item, i) => {
+		// Tables show a repeated period once; entries are separate roles, so each keeps its own.
+		const newGroup = variant === "entry" || i === 0 || items[i - 1].period !== item.period;
+		return (
+			<li class:list={{ "group-start": newGroup && i > 0 }}>
+				<span class:list={["period", { now: item.period.includes("至今") }]}>
+					{newGroup ? item.period : ""}
+				</span>
+				{variant === "table" ? (
+					<>
+						<span class="title">{item.title}</span>
+						<span class="detail">{item.detail}</span>
+					</>
+				) : (
+					<div class="body">
+						<p class="head">
+							<strong>{item.title}</strong>
+							{item.detail && <span class="detail">{item.detail}</span>}
+						</p>
+						{item.bullets && (
+							<ul>
+								{item.bullets.map((b) => (
+									<li>{b}</li>
+								))}
+							</ul>
+						)}
+					</div>
+				)}
+			</li>
+		);
+	})}
+</ol>
+
+<style>
+	.timeline {
+		margin: 0;
+		padding: 0;
+		list-style: none;
+	}
+
+	.timeline > li {
+		display: grid;
+		grid-template-columns: var(--period-col) minmax(0, 1fr);
+		column-gap: 12px;
+		break-inside: avoid;
+	}
+
+	.table > li {
+		grid-template-columns: var(--period-col) minmax(0, 1fr) 34mm;
+		padding: 1px 0;
+	}
+
+	.wide-detail > li {
+		grid-template-columns: var(--period-col) 58mm minmax(0, 1fr);
+	}
+
+	.table > li.group-start {
+		margin-top: 4px;
+		padding-top: 4px;
+		border-top: 1px solid var(--rule);
+	}
+
+	.entry > li + li {
+		margin-top: 8px;
+	}
+
+	.period {
+		font-family: var(--mono);
+		font-size: 11px;
+		line-height: inherit;
+		font-variant-numeric: tabular-nums;
+		color: var(--muted);
+		white-space: nowrap;
+		padding-top: 1px;
+	}
+
+	.period.now {
+		color: var(--accent-ink);
+	}
+
+	.detail {
+		color: var(--muted);
+	}
+
+	.head {
+		margin: 0;
+		display: flex;
+		flex-wrap: wrap;
+		column-gap: 12px;
+	}
+
+	.head strong {
+		font-weight: 600;
+	}
+
+	.body ul {
+		margin: 2px 0 0;
+		padding: 0;
+		list-style: none;
+	}
+
+	.body ul li {
+		position: relative;
+		padding-left: 12px;
+	}
+
+	.body ul li::before {
+		content: "";
+		position: absolute;
+		left: 2px;
+		top: 0.72em;
+		width: 4px;
+		height: 4px;
+		border-radius: 50%;
+		background: var(--accent);
+	}
+
+	@media screen and (max-width: 560px) {
+		.timeline > li,
+		.table > li {
+			grid-template-columns: minmax(0, 1fr);
+		}
+
+		.period:empty {
+			display: none;
+		}
+
+		.table .detail {
+			margin-bottom: 4px;
+		}
+	}
+</style>

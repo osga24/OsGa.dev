@@ -1,0 +1,460 @@
+---
+import { Image } from "astro:assets";
+import { Icon } from "astro-icon/components";
+import CvTimeline from "./CvTimeline.astro";
+import { cvContent } from "./content";
+import CvLayout from "./CvLayout.astro";
+import { getProjectImages } from "../utils/project-images";
+
+const cv = cvContent["zh-TW"];
+---
+
+<CvLayout title={`${cv.name} 履歷`} description={cv.intro} lang="zh-TW">
+	<article class="cv">
+		<header class="cv-head">
+			<div class="avatar">
+				<img src="/avatar.jpg" alt={cv.name} width="1066" height="1066" />
+			</div>
+			<div class="head-main">
+				<h1>
+					<span class="name">{cv.name}</span>
+					<span class="name-alt">{cv.nameAlt}</span>
+				</h1>
+				<p class="headline">{cv.headline}</p>
+			</div>
+			<ul class="contacts">
+				{cv.contacts.map((c) => (
+					<li>
+						<a href={c.href}>
+							{c.icon && <Icon name={c.icon} aria-hidden="true" />}
+							{c.label}
+						</a>
+					</li>
+				))}
+			</ul>
+			<p class="intro">{cv.intro}</p>
+		</header>
+
+		<section>
+			<h2>{cv.sectionLabels.education}</h2>
+			<CvTimeline items={cv.education} variant="entry" />
+		</section>
+
+		<section>
+			<h2>{cv.sectionLabels.experience}</h2>
+			<CvTimeline items={cv.experience} variant="entry" />
+		</section>
+
+		<section>
+			<h2>{cv.sectionLabels.achievements}</h2>
+			<CvTimeline items={cv.achievements} />
+		</section>
+
+		<section class="page-start">
+			<h2>{cv.sectionLabels.projects}</h2>
+			<div class="projects">
+				{cv.projects.map((p) => {
+					const cover = getProjectImages(p.slug)[0];
+					return (
+						<article class="project">
+							<header class="project-head">
+								<h3>{p.name}</h3>
+								<span class="project-period">{p.period}</span>
+							</header>
+							<p class="project-meta">
+								{p.role && <span class="project-role">{p.role}</span>}
+								{p.org && <span>{p.org}</span>}
+							</p>
+							{cover && (
+								<Image
+									class="project-shot"
+									src={cover.src}
+									alt={p.imageAlt ?? p.name}
+									width={720}
+									quality={82}
+								/>
+							)}
+							<p class="project-desc">{p.description}</p>
+							<ul class="project-points">
+								{p.contributions.map((c) => (
+									<li>{c}</li>
+								))}
+							</ul>
+							<p class="project-foot">
+								<span>{p.stack.join(" / ")}</span>
+								{p.links.map((l) => (
+									<a href={l.href}>{l.label}</a>
+								))}
+							</p>
+						</article>
+					);
+				})}
+			</div>
+		</section>
+
+		<section>
+			<h2>{cv.sectionLabels.skills}</h2>
+			<dl class="skills">
+				{cv.skills.map((s) => (
+					<div>
+						<dt>{s.label}</dt>
+						<dd>{s.text}</dd>
+					</div>
+				))}
+			</dl>
+		</section>
+
+		<section class="page-start">
+			<h2>{cv.sectionLabels.talks}</h2>
+			<p class="lead">{cv.talksIntro}</p>
+			<CvTimeline items={cv.talks} wideDetail />
+			<p class="teaching"><strong>助教</strong>{cv.teaching}</p>
+		</section>
+
+		<section>
+			<h2>{cv.sectionLabels.community}</h2>
+			<CvTimeline items={cv.community} />
+		</section>
+
+		<section>
+			<h2>{cv.sectionLabels.credentials}</h2>
+			<CvTimeline items={cv.credentials} />
+		</section>
+
+	</article>
+</CvLayout>
+
+<style>
+	/* One flowing document: the browser paginates it onto A4 (see @page in CvLayout). */
+	.cv {
+		--period-col: 22mm;
+		max-width: 210mm;
+		margin: 0 auto;
+		padding: 14mm 16mm;
+		border: 1px solid var(--rule);
+		font-size: 12.5px;
+		line-height: 1.55;
+		text-wrap: pretty;
+		-webkit-print-color-adjust: exact;
+		print-color-adjust: exact;
+	}
+
+	.cv p {
+		margin: 0;
+	}
+
+	.cv a {
+		color: inherit;
+		text-decoration: none;
+	}
+
+	/* ---- header ---- */
+	.cv-head {
+		display: grid;
+		grid-template-columns: 128px minmax(0, 1fr) max-content;
+		column-gap: 16px;
+		row-gap: 12px;
+		align-items: center;
+	}
+
+	/* Square crop centred on the face at source (530, 440): x 270–790, y 180–700. */
+	.avatar {
+		grid-row: 1 / 3;
+		align-self: start;
+		width: 128px;
+		aspect-ratio: 1;
+		border-radius: 8px;
+		overflow: hidden;
+		background: var(--rule);
+	}
+
+	.avatar img {
+		display: block;
+		width: 205%;
+		max-width: none;
+		height: auto;
+		margin: -34.6% 0 0 -51.9%;
+	}
+
+	.cv h1 {
+		margin: 0;
+		display: flex;
+		flex-wrap: wrap;
+		align-items: baseline;
+		column-gap: 12px;
+		font-weight: 600;
+		line-height: 1.1;
+	}
+
+	.name {
+		font-size: 30px;
+		letter-spacing: 0.04em;
+	}
+
+	.name-alt {
+		font-size: 13px;
+		font-weight: 400;
+		color: var(--muted);
+	}
+
+	.headline {
+		margin-top: 8px !important;
+		font-size: 15px;
+		color: var(--accent-ink);
+	}
+
+	.contacts {
+		margin: 0;
+		padding: 0 0 0 16px;
+		list-style: none;
+		border-left: 1px solid var(--rule);
+		font-family: var(--mono);
+		font-size: 11px;
+		line-height: 1.7;
+	}
+
+	.contacts a {
+		display: inline-flex;
+		align-items: center;
+		gap: 8px;
+	}
+
+	.contacts a:hover {
+		color: var(--accent-ink);
+	}
+
+	.contacts :global(svg) {
+		flex: none;
+		width: 12px;
+		height: 12px;
+		color: var(--accent-ink);
+	}
+
+	.intro {
+		grid-column: 2 / -1;
+		max-width: 46em;
+	}
+
+	/* ---- sections ---- */
+	.cv section {
+		margin-top: 12px;
+		padding-top: 12px;
+		border-top: 1px solid var(--rule);
+	}
+
+	/* Page 1: who and where; pages 2–3: projects and skills; page 4: talks, community, credentials. */
+	.page-start {
+		break-before: page;
+	}
+
+	.cv h2 {
+		margin: 0 0 8px;
+		font-size: 15px;
+		font-weight: 600;
+		line-height: 1.3;
+		break-after: avoid;
+	}
+
+	.lead {
+		margin-bottom: 8px !important;
+	}
+
+	.teaching {
+		display: grid;
+		grid-template-columns: var(--period-col) minmax(0, 1fr);
+		column-gap: 12px;
+		margin-top: 8px !important;
+		padding-top: 6px;
+		border-top: 1px solid var(--rule);
+	}
+
+	.teaching strong {
+		font-size: 11px;
+		font-weight: 400;
+		color: var(--muted);
+		padding-top: 1px;
+	}
+
+	/* ---- projects ---- */
+	.projects {
+		display: grid;
+	}
+
+	.project {
+		display: flow-root;
+		break-inside: avoid;
+	}
+
+	.project + .project {
+		margin-top: 12px;
+		padding-top: 12px;
+		border-top: 1px solid var(--rule);
+	}
+
+	.project-head {
+		display: flex;
+		justify-content: space-between;
+		align-items: baseline;
+		gap: 12px;
+	}
+
+	.project h3 {
+		margin: 0;
+		font-size: 14px;
+		font-weight: 600;
+		line-height: 1.4;
+	}
+
+	.project-period {
+		font-family: var(--mono);
+		font-size: 11px;
+		color: var(--muted);
+		white-space: nowrap;
+	}
+
+	.project-meta {
+		display: flex;
+		flex-wrap: wrap;
+		column-gap: 12px;
+		font-size: 11px;
+		color: var(--muted);
+	}
+
+	.project-role {
+		color: var(--accent-ink);
+	}
+
+	.project-shot {
+		float: right;
+		width: 58mm;
+		height: auto;
+		aspect-ratio: 16 / 9;
+		object-fit: cover;
+		object-position: top;
+		margin: 4px 0 8px 16px;
+		border: 1px solid var(--rule);
+		border-radius: 4px;
+	}
+
+	.project-desc {
+		margin-top: 6px !important;
+	}
+
+	.project-points {
+		margin: 4px 0 0;
+		padding: 0;
+		list-style: none;
+	}
+
+	.project-points li {
+		position: relative;
+		padding-left: 12px;
+	}
+
+	.project-points li::before {
+		content: "";
+		position: absolute;
+		left: 2px;
+		top: 0.72em;
+		width: 4px;
+		height: 4px;
+		border-radius: 50%;
+		background: var(--accent);
+	}
+
+	.project-foot {
+		display: flex;
+		flex-wrap: wrap;
+		column-gap: 16px;
+		margin-top: 4px !important;
+		font-size: 11px;
+		color: var(--muted);
+	}
+
+	.project-foot a {
+		font-family: var(--mono);
+		color: var(--accent-ink);
+	}
+
+	/* ---- skills: label in the period column, like the timelines ---- */
+	.skills {
+		margin: 0;
+	}
+
+	.skills div {
+		display: grid;
+		grid-template-columns: var(--period-col) minmax(0, 1fr);
+		column-gap: 12px;
+		break-inside: avoid;
+	}
+
+	.skills div + div {
+		margin-top: 6px;
+	}
+
+	.skills dt {
+		font-size: 11px;
+		color: var(--muted);
+		padding-top: 1px;
+	}
+
+	.skills dd {
+		margin: 0;
+	}
+
+	@media screen and (max-width: 560px) {
+		.cv {
+			padding: 24px 16px 32px;
+			font-size: 14px;
+			border: 0;
+		}
+
+		.cv-head {
+			grid-template-columns: 72px minmax(0, 1fr);
+		}
+
+		.avatar {
+			grid-row: auto;
+			width: 72px;
+		}
+
+		.intro {
+			grid-column: 1 / -1;
+		}
+
+		.project-shot {
+			float: none;
+			display: block;
+			width: 100%;
+			margin: 8px 0;
+		}
+
+		.contacts {
+			grid-column: 1 / -1;
+			padding: 0;
+			border: 0;
+		}
+
+		.skills div {
+			grid-template-columns: minmax(0, 1fr);
+		}
+	}
+
+	@media print {
+		:global(body) {
+			background: none;
+		}
+
+		.cv .page-start {
+			margin-top: 0;
+			padding-top: 0;
+			border-top: 0;
+		}
+
+		.cv {
+			max-width: none;
+			padding: 0;
+			border: 0;
+		}
+	}
+</style>

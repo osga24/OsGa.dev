@@ -9,7 +9,8 @@
     "dev": "astro dev",
     "build": "astro build",
     "preview": "astro preview",
-    "astro": "astro"
+    "astro": "astro",
+    "cv:pdf": "curl -sfo /dev/null http://localhost:4321/cv-print || { echo \"Start pnpm dev first: /cv-print is served only by the dev server.\"; exit 1; }; \"/Applications/Google Chrome.app/Contents/MacOS/Google Chrome\" --headless=new --no-pdf-header-footer --user-data-dir=\"$(mktemp -d)\" --print-to-pdf=\"$PWD/public/Yo-Rui Huang.pdf\" http://localhost:4321/cv-print"
   },
   "dependencies": {
     "@fontsource/jetbrains-mono": "^5.2.8",
