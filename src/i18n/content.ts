@@ -7,7 +7,7 @@ import { presentationsContent } from "./sections/presentations";
 import { projectsContent } from "./sections/projects";
 import { seoContent } from "./sections/seo";
 import { uiContent } from "./sections/ui";
-import type { Locale, QuickLink, SiteContent } from "./types";
+import type { Locale, ProjectItem, QuickLink, SiteContent } from "./types";
 import { siteIdentityContent } from "./shared/site-identity";
 
 export type {
@@ -41,6 +41,10 @@ const quickLinksFor = (locale: Locale): readonly QuickLink[] => [
 	{ label: "Projects", href: projectsContent[locale].projectsPageHref },
 ];
 
+// Newest first by the start of each project's period ("2025.03 – 2026.09").
+const newestFirst = (items: readonly ProjectItem[]): readonly ProjectItem[] =>
+	[...items].sort((a, b) => (b.period ?? "").localeCompare(a.period ?? ""));
+
 export const contentByLocale: Record<Locale, SiteContent> = {
 	"zh-TW": {
 		...siteIdentityContent,
@@ -54,6 +58,7 @@ export const contentByLocale: Record<Locale, SiteContent> = {
 		...projectsContent["zh-TW"],
 		...uiContent["zh-TW"],
 		quickLinks: quickLinksFor("zh-TW"),
+		projectItems: newestFirst(projectsContent["zh-TW"].projectItems),
 	},
 	en: {
 		...siteIdentityContent,
@@ -67,6 +72,7 @@ export const contentByLocale: Record<Locale, SiteContent> = {
 		...projectsContent.en,
 		...uiContent.en,
 		quickLinks: quickLinksFor("en"),
+		projectItems: newestFirst(projectsContent.en.projectItems),
 	},
 };
 

@@ -13,12 +13,7 @@ const { locale } = Astro.props;
 const content = contentByLocale[locale];
 const otherLocale: Locale = locale === "en" ? "zh-TW" : "en";
 const homeHref = locale === "en" ? "/en" : "/";
-
-// Pinned projects first, keeping the authored order within each group.
-const items = [
-	...content.projectItems.filter((item) => item.pinned),
-	...content.projectItems.filter((item) => !item.pinned),
-];
+const items = content.projectItems;
 ---
 
 <div class="page-actions">

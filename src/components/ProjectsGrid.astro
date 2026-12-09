@@ -435,30 +435,42 @@ const {
     color: var(--text);
     overflow-y: auto;
     overscroll-behavior: contain;
+    opacity: 0;
+    transform: translateY(0.75rem) scale(0.98);
+    /* display and overlay keep the dialog in the top layer until the closing fade ends. */
+    transition:
+      opacity 0.28s var(--ease),
+      transform 0.28s var(--ease),
+      overlay 0.28s allow-discrete,
+      display 0.28s allow-discrete;
+  }
+
+  .project-dialog[open] {
+    opacity: 1;
+    transform: none;
   }
 
   .project-dialog::backdrop {
     background: color-mix(in srgb, #151515 45%, transparent);
     backdrop-filter: blur(4px);
-  }
-
-  .project-dialog[open] {
-    animation: dialog-in 0.28s var(--ease);
+    opacity: 0;
+    transition:
+      opacity 0.28s var(--ease),
+      overlay 0.28s allow-discrete,
+      display 0.28s allow-discrete;
   }
 
   .project-dialog[open]::backdrop {
-    animation: backdrop-in 0.28s var(--ease);
+    opacity: 1;
   }
 
-  @keyframes dialog-in {
-    from {
+  @starting-style {
+    .project-dialog[open] {
       opacity: 0;
       transform: translateY(0.75rem) scale(0.98);
     }
-  }
 
-  @keyframes backdrop-in {
-    from {
+    .project-dialog[open]::backdrop {
       opacity: 0;
     }
   }
@@ -657,10 +669,9 @@ const {
 
   @media (prefers-reduced-motion: reduce) {
     .grid-arrow,
-    .project-dialog[open],
-    .project-dialog[open]::backdrop {
+    .project-dialog,
+    .project-dialog::backdrop {
       transition: none;
-      animation: none;
     }
 
     .grid-card:hover .grid-arrow,
