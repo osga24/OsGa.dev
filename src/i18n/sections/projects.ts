@@ -120,7 +120,7 @@ export const projectsContent = {
           "為 AetherClub 從舊系統遷移而重新打造的營運面板，以 Discord OAuth2 登入並驗證伺服器成員身分，依老闆、陪玩、客服與管理員角色提供不同工作區，管理訂單、優惠券、餘額、收入、帳本與排行榜。另外開發搭配的 Discord Bot，處理新成員歡迎訊息、自動語音房與身份組提及私訊。",
         imageAlt: "AetherClub 專案封面",
         period: "2026.08 – 至今",
-        role: "唯一開發者",
+        role: "獨立開發者",
         contributions: [
           "獨立開發後台與 Discord Bot，後台共 226 個 commit、52 個合併的 PR",
           "v2 分層重寫：Go 1.25 + PostgreSQL 18，金額以 decimal 計算，所有餘額異動只經過單一錢包模組並寫入帳本",
@@ -146,7 +146,7 @@ export const projectsContent = {
           "以 Next.js 16 與 Payload CMS 3 建置的全端網站，前台、後台與 API 整合在同一個程式中。依中心官方網站架構與品牌重新設計，匯入舊站真實內容完成正式遷移，並以 Docker、Caddy 與自架 runner 建立 CI/CD 部署流程。",
         imageAlt: "雲科諮商輔導中心網站專案封面",
         period: "2026.10 – 至今",
-        role: "唯一開發者",
+        role: "獨立開發者",
         contributions: [
           "以 Next.js 16 + Payload CMS 3 建置前台、/admin 後台與 API，並依網站頁面重新組織後台",
           "依中心官方網站地圖與品牌重新設計資訊架構、導覽 mega menu 與人員介紹頁",
