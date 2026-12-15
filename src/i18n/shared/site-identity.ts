@@ -30,6 +30,10 @@ export const siteIdentityContent: SiteIdentityContent = {
       href: "https://blog.osga.dev",
     },
     {
+      label: "Now",
+      href: "https://blog.osga.dev/now",
+    },
+    {
       label: "Resume",
       href: "/resume",
     },
