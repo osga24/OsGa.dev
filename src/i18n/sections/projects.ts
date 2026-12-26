@@ -12,6 +12,38 @@ export const projectsContent = {
     projectsBackLabel: "← 返回首頁",
     projectItems: [
       {
+        slug: "koikoi",
+        title: "KoiKoi",
+        summary: "校內活動報名與報到平台，並能以 AI 即時修飾活動介紹、產生活動圖片。",
+        description:
+          "KoiKoi（來來 / 鯉聚）是以 PWA 提供的校內活動平台。學生以學校信箱登入後即可瀏覽與報名活動，現場出示動態報到碼完成報到，並累積依學期整理的參與紀錄。主辦單位建立活動時，只要寫下大概的說明，AI 就會即時修飾成完整的活動介紹、補齊空白欄位，並依內容產生活動圖片，確認後即可發布；掃碼報到、回饋問卷與名單匯出也都在同一處完成。",
+        imageAlt: "KoiKoi 專案封面",
+        imageCaptions: {
+          cover: "從報名到報到都在手機上完成",
+          "01-attendee": "探索活動、一鍵報名與我的活動",
+          "02-checkin": "動態報到碼、主辦單位管理與參與紀錄",
+          "03-screens": "KoiKoi 各功能畫面",
+        },
+        period: "2026.12 – 至今",
+        role: "主要開發者",
+        contributions: [
+          "撰寫規格書，並將後端拆為不相依框架的 core 業務模組與 Spring Boot server",
+          "開發 React PWA 前端，包含 Web Push 推播、活動分享連結與加入主畫面教學",
+          "實作私人活動邀請碼、個人檔案、公告、管理主控台與回饋問卷",
+          "開發活動封面與分享預覽圖服務，以及可設定須先填回饋問卷的參與證明",
+          "串接 AI 即時修飾活動介紹、補齊活動欄位並產生活動圖片，由主辦者確認後才發布",
+          "以 Docker Compose 與 Caddy 建立正式部署設定",
+        ],
+        stack: ["Java", "Spring Boot", "React", "TypeScript", "PostgreSQL", "Docker"],
+        highlights: [
+          "AI 即時修飾活動介紹、補齊欄位並產生活動圖片",
+          "報到碼每 15 秒更新，避免以截圖代簽",
+          "活動時間、地點變更或取消時推播通知參加者",
+          "可用手機相機掃碼報到，名單與參與紀錄可匯出 CSV",
+        ],
+        githubHref: "https://github.com/osga24/KoiKoi",
+      },
+      {
         slug: "selftmp",
         title: "selfTMP",
         pinned: true,
@@ -263,6 +295,39 @@ export const projectsContent = {
     projectsCloseLabel: "Close",
     projectsBackLabel: "← Back home",
     projectItems: [
+      {
+        slug: "koikoi",
+        title: "KoiKoi",
+        summary:
+          "A campus event registration and check-in platform, with AI that polishes event descriptions and creates event images on the spot.",
+        description:
+          "KoiKoi is a campus event platform delivered as a PWA. Students sign in with their school email to browse and register for events, check in on site with a rolling code, and build a participation record organized by semester. When creating an event, organizers jot down a rough description and AI polishes it into a full write-up, fills in the blank fields, and generates a matching image on the spot, ready to publish once they approve it. Check-in scanning, feedback surveys, and attendee exports live in the same place.",
+        imageAlt: "KoiKoi project cover",
+        imageCaptions: {
+          cover: "From registration to check-in, all on your phone",
+          "01-attendee": "Browsing events, one-tap registration, and My Events",
+          "02-checkin": "Rolling check-in code, organizer view, and participation records",
+          "03-screens": "KoiKoi screens at a glance",
+        },
+        period: "2026.12 – present",
+        role: "Main developer",
+        contributions: [
+          "Wrote the spec and split the backend into a framework-free core module and a Spring Boot server",
+          "Built the React PWA frontend, including Web Push notifications, event share links, and an add-to-home-screen guide",
+          "Implemented invite codes for private events, profiles, announcements, the admin console, and feedback surveys",
+          "Built the service that renders event covers and share previews, plus participation certificates that organizers can require a feedback survey for",
+          "Integrated AI that polishes event descriptions, fills in missing fields, and generates event images, with organizers approving the result before publishing",
+          "Set up production deployment with Docker Compose and Caddy",
+        ],
+        stack: ["Java", "Spring Boot", "React", "TypeScript", "PostgreSQL", "Docker"],
+        highlights: [
+          "AI polishes event descriptions, fills in missing fields, and generates event images on the spot",
+          "Check-in codes refresh every 15 seconds, so screenshots can't be used to sign in for others",
+          "Push notifications when an event's time or place changes, or it is cancelled",
+          "Phone-camera check-in, with CSV export for attendee lists and participation records",
+        ],
+        githubHref: "https://github.com/osga24/KoiKoi",
+      },
       {
         slug: "selftmp",
         title: "selfTMP",
