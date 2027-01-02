@@ -2,6 +2,7 @@
 import clawdLight from "../assets/clawdLight.gif";
 import clawdDark from "../assets/clawdDark.gif";
 import type { QuickLink } from "../i18n/content";
+import { renderTree } from "../utils/ascii-tree";
 
 type Props = {
 	title: string;
@@ -10,12 +11,27 @@ type Props = {
 
 const { title, quickLinks } = Astro.props;
 const year = new Date().getFullYear();
+const tree = renderTree();
 ---
 
 <footer class="site-footer reveal-content">
-	<div class="footer-image" aria-hidden="true">
-		<img class="footer-gif footer-gif-light" src={clawdLight.src} alt="" />
-		<img class="footer-gif footer-gif-dark" src={clawdDark.src} alt="" />
+	<div class="footer-scene" data-footer-scene>
+		<ol class="post-log" data-latest-posts data-loading>
+			{Array.from({ length: 3 }, () => (
+				<li data-tree-stage>
+					<a class="interactive-link">
+						<span aria-hidden="true">* </span><time></time> <span data-post-title></span>
+					</a>
+				</li>
+			))}
+		</ol>
+
+		<div class="tree" aria-hidden="true">
+			<pre class="tree-trunk" data-tree-trunk set:text={tree.trunk} />
+			<pre class="tree-leaves" data-tree-leaves set:text={tree.leaves} />
+			<img class="clawd clawd-light" src={clawdLight.src} alt="" />
+			<img class="clawd clawd-dark" src={clawdDark.src} alt="" />
+		</div>
 	</div>
 
 	<hr class="footer-rule" />
@@ -32,42 +48,110 @@ const year = new Date().getFullYear();
 	</div>
 </footer>
 
+<script>
+	import { initAsciiTree } from "../utils/ascii-tree";
+	import { initLatestPosts } from "../utils/latest-posts";
+
+	initAsciiTree(document.querySelector<HTMLElement>("[data-footer-scene]"));
+	initLatestPosts(document.querySelector<HTMLElement>("[data-latest-posts]"));
+</script>
+
 <style>
 	.site-footer {
 		width: 100%;
 		display: flex;
 		flex-direction: column;
 		align-items: stretch;
-		margin-top: -3rem;
 	}
 
-	.footer-image {
-		position: relative;
-		display: flex;
-		justify-content: flex-end;
-		padding-right: 1rem;
-		line-height: 0;
-		pointer-events: none;
+	.footer-scene {
+		display: grid;
+		grid-template-columns: minmax(0, 1fr) auto;
+		align-items: end;
+		gap: 1.5rem;
 	}
 
-	.footer-gif {
+	.post-log {
+		margin: 0;
+		padding: 0 0 1rem;
+		list-style: none;
+		font-size: 0.75rem;
+		line-height: 1.25;
+	}
+
+	.post-log[data-loading] {
+		visibility: hidden;
+	}
+
+	.post-log li {
+		transition: opacity 0.3s var(--ease);
+	}
+
+	.post-log li[data-pending] {
+		opacity: 0;
+	}
+
+	.post-log li:not(:last-child)::after {
+		content: "|" / "";
 		display: block;
-		width: min(50%, 5rem);
-		height: auto;
+		color: var(--muted);
 	}
 
-	.footer-gif-dark {
+	.post-log a {
+		display: block;
+		overflow: hidden;
+		color: var(--muted);
+		text-decoration: none;
+		text-overflow: ellipsis;
+		white-space: nowrap;
+	}
+
+	.post-log time {
+		color: var(--icon-hover);
+	}
+
+	.tree {
+		position: relative;
+		grid-column: -2 / -1;
+		font-size: 0.6rem;
+		line-height: 1;
+		pointer-events: none;
+		user-select: none;
+	}
+
+	.tree pre {
+		margin: 0;
+		font: inherit;
+	}
+
+	.tree-trunk {
+		color: var(--muted);
+	}
+
+	.tree-leaves {
 		position: absolute;
-		top: -0.35rem;
-		right: 1rem;
+		inset: 0;
+		color: var(--icon-hover);
+	}
+
+	.clawd {
+		position: absolute;
+		bottom: 0;
+		left: 0.75rem;
+		display: block;
+		width: auto;
+		height: 5rem;
+	}
+
+	.clawd-dark {
 		opacity: 0;
 	}
 
-	:global(:root[data-theme="dark"] .footer-gif-light) {
+	:global(:root[data-theme="dark"] .clawd-light) {
 		opacity: 0;
 	}
 
-	:global(:root[data-theme="dark"] .footer-gif-dark) {
+	:global(:root[data-theme="dark"] .clawd-dark) {
 		opacity: 1;
 	}
 
@@ -109,16 +193,20 @@ const year = new Date().getFullYear();
 	}
 
 	@media (max-width: 520px) {
+		.footer-scene {
+			grid-template-columns: minmax(0, 1fr);
+		}
+
+		.tree {
+			justify-self: end;
+		}
+
 		.footer-content {
 			align-items: center;
 		}
 
 		.footer-links {
 			justify-content: flex-end;
-		}
-
-		.footer-image img {
-			width: min(100%, 5.5rem);
 		}
 	}
 </style>
