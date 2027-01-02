@@ -16,6 +16,7 @@ type InitWordmarkIntroOptions = {
   wordmark: HTMLElement | null;
   body?: HTMLBodyElement | null;
   finalText: string;
+  onAnimatedReveal?: () => void;
 };
 
 const clamp = (value: number, min: number, max: number) =>
@@ -58,6 +59,7 @@ export const initWordmarkIntro = ({
   wordmark,
   body = document.body,
   finalText,
+  onAnimatedReveal,
 }: InitWordmarkIntroOptions) => {
   if (!(body instanceof HTMLBodyElement)) {
     return;
@@ -138,6 +140,7 @@ export const initWordmarkIntro = ({
       if (!hasRevealed && this.progress() >= REVEAL_PROGRESS) {
         hasRevealed = true;
         reveal();
+        onAnimatedReveal?.();
       }
     },
     onComplete() {
@@ -148,6 +151,7 @@ export const initWordmarkIntro = ({
       );
       if (!hasRevealed) {
         reveal();
+        onAnimatedReveal?.();
       }
     },
   });

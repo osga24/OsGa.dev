@@ -1,6 +1,10 @@
+import { initAsciiBanner } from "../utils/ascii-banner";
 import { initWordmarkIntro } from "../utils/wordmark-intro";
 
 const wordmark = document.getElementById("wordmark");
+const banner = initAsciiBanner(
+  document.querySelector<HTMLElement>(".banner-frame"),
+);
 const skipIntroLinks =
   document.querySelectorAll<HTMLAnchorElement>("[data-skip-intro]");
 
@@ -26,4 +30,5 @@ skipIntroLinks.forEach((link) => {
 initWordmarkIntro({
   wordmark,
   finalText: "OsGa.dev",
+  onAnimatedReveal: banner.play,
 });

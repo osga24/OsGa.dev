@@ -20,8 +20,9 @@ const { title, tagline, intro, socialLinks, infoSections, quickLinks } = Astro.p
 
 <section>
 	<div class="banner-frame reveal-content" aria-hidden="true">
-		<img class="banner-image banner-image-light" src={bannerLight.src} alt="" />
-		<img class="banner-image banner-image-dark" src={bannerDark.src} alt="" />
+		<canvas class="banner-ascii"></canvas>
+		<img class="banner-image banner-image-light" src={bannerLight.src} alt="" draggable="false" />
+		<img class="banner-image banner-image-dark" src={bannerDark.src} alt="" draggable="false" />
 	</div>
 	<h1 class="wordmark" id="wordmark">{title}</h1>
 	<div class="wordmark-spacer" aria-hidden="true"></div>
@@ -35,22 +36,56 @@ const { title, tagline, intro, socialLinks, infoSections, quickLinks } = Astro.p
 </section>
 
 <style>
+	@property --lens-radius {
+		syntax: "<length>";
+		inherits: false;
+		initial-value: 0px;
+	}
+
 	section {
 		width: 100%;
 	}
 
 	.banner-frame {
+		position: relative;
 		display: grid;
 		width: 100%;
 		margin: 0 0 1.5rem;
+		cursor: pointer;
+		touch-action: pan-y;
+		user-select: none;
+		-webkit-touch-callout: none;
 	}
 
 	.banner-image {
+		position: relative;
 		grid-area: 1 / 1;
 		display: block;
 		width: 100%;
 		height: auto;
-		transition: opacity var(--theme-duration, 0.32s) var(--ease);
+		transition:
+			opacity var(--theme-duration, 0.32s) var(--ease),
+			--lens-radius 0.25s var(--ease);
+	}
+
+	.banner-ascii {
+		position: absolute;
+		inset: 0;
+		width: 100%;
+		height: 100%;
+	}
+
+	.banner-frame:global([data-ascii]) .banner-image {
+		clip-path: circle(var(--lens-radius) at var(--lens-x, 50%) var(--lens-y, 50%));
+	}
+
+	.banner-frame:global([data-lens]) .banner-image {
+		--lens-radius: clamp(2.5rem, 12vw, 4.5rem);
+	}
+
+	.banner-frame:global([data-open]) .banner-image {
+		--lens-radius: 45rem;
+		transition-duration: var(--theme-duration, 0.32s), 0.6s;
 	}
 
 	.banner-image-light {
@@ -88,6 +123,12 @@ const { title, tagline, intro, socialLinks, infoSections, quickLinks } = Astro.p
 
 	.reveal-content {
 		width: 100%;
+	}
+
+	@media (prefers-reduced-motion: reduce) {
+		.banner-image {
+			transition: none;
+		}
 	}
 
 	@media (max-width: 720px) {
