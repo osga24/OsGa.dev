@@ -85,7 +85,9 @@ const { title, tagline, intro, socialLinks, infoSections, quickLinks } = Astro.p
 
 	.banner-frame:global([data-open]) .banner-image {
 		--lens-radius: 45rem;
-		transition-duration: var(--theme-duration, 0.32s), 0.6s;
+		transition:
+			opacity var(--theme-duration, 0.32s) var(--ease),
+			--lens-radius 1.6s cubic-bezier(0.45, 0, 0.4, 1);
 	}
 
 	.banner-image-light {
@@ -126,8 +128,8 @@ const { title, tagline, intro, socialLinks, infoSections, quickLinks } = Astro.p
 	}
 
 	@media (prefers-reduced-motion: reduce) {
-		.banner-image {
-			transition: none;
+		.banner-frame .banner-image {
+			transition: none !important;
 		}
 	}
 
