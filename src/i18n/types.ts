@@ -26,6 +26,7 @@ export type InfoSection = {
 
 export type SiteIdentityContent = {
   title: string;
+  githubHref: string;
   socialLinks: readonly SocialLink[];
   quickLinks: readonly QuickLink[];
 };

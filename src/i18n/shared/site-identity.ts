@@ -1,11 +1,14 @@
 import type { SiteIdentityContent } from "../types";
 
+const githubHref = "https://github.com/osga24";
+
 export const siteIdentityContent: SiteIdentityContent = {
   title: "OsGa.dev",
+  githubHref,
   socialLinks: [
     {
       label: "GitHub",
-      href: "https://github.com/osga24",
+      href: githubHref,
       icon: "simple-icons:github",
     },
     {

@@ -1,0 +1,89 @@
+---
+type Props = {
+	profileHref: string;
+};
+
+const { profileHref } = Astro.props;
+const username = new URL(profileHref).pathname.slice(1);
+const CELL_COUNT = 53 * 7;
+---
+
+<div
+	class="github-activity reveal-content"
+	role="img"
+	aria-label="GitHub"
+	data-github-activity={username}
+>
+	{Array.from({ length: CELL_COUNT }, () => <span />)}
+</div>
+
+<script>
+	type Activity = { contributions: { date: string; level: number }[] };
+
+	const grid = document.querySelector<HTMLElement>("[data-github-activity]");
+
+	const load = async (grid: HTMLElement) => {
+		const response = await fetch(
+			`https://github-contributions-api.jogruber.de/v4/${grid.dataset.githubActivity}?y=last`,
+			{ signal: AbortSignal.timeout(10_000) },
+		);
+		if (!response.ok) throw new Error(`GitHub activity: HTTP ${response.status}`);
+
+		const { contributions }: Activity = await response.json();
+		// Columns are weeks starting on Sunday.
+		const offset = new Date(contributions[0].date).getUTCDay();
+
+		([...grid.children] as HTMLElement[]).forEach((cell, index) => {
+			const day = contributions[index - offset];
+			if (day) cell.dataset.level = String(day.level);
+			else cell.style.visibility = "hidden";
+		});
+	};
+
+	if (grid) {
+		load(grid).catch((error) => {
+			console.warn(error);
+			grid.style.display = "none";
+		});
+	}
+</script>
+
+<style>
+	.github-activity {
+		display: grid;
+		gap: 2px;
+		width: 100%;
+		grid-auto-flow: column;
+		grid-template-columns: repeat(53, minmax(0, 1fr));
+		grid-template-rows: repeat(7, auto);
+	}
+
+	.github-activity span {
+		--strength: 10%;
+		aspect-ratio: 1;
+		background: color-mix(in srgb, var(--icon-hover) var(--strength), transparent);
+		forced-color-adjust: none;
+	}
+
+	.github-activity span[data-level="1"] {
+		--strength: 35%;
+	}
+
+	.github-activity span[data-level="2"] {
+		--strength: 56%;
+	}
+
+	.github-activity span[data-level="3"] {
+		--strength: 78%;
+	}
+
+	.github-activity span[data-level="4"] {
+		--strength: 100%;
+	}
+
+	@media (max-width: 520px) {
+		.github-activity {
+			gap: 1px;
+		}
+	}
+</style>
